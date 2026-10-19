@@ -1,0 +1,14 @@
+{
+	"files.associations": {
+		"*.mcfunction": "mcfunction"
+	},
+	"[mcfunction]": {
+		"editor.defaultFormatter": "SPGoding.datapack-language-server",
+		"editor.formatOnSave": true
+	},
+	"[json]": {
+		"editor.defaultFormatter": "SPGoding.datapack-language-server",
+		"editor.formatOnSave": true
+	},
+	"spyglassmc.env.gameVersion": "1.21.8"
+}

@@ -1,0 +1,30 @@
+{
+	"env": {
+		"gameVersion": "26.1",
+		"dependencies": ["@vanilla-mcdoc"],
+		"feature": {
+			"codeActions": true,
+			"colors": true,
+			"completions": true,
+			"documentHighlighting": true,
+			"documentLinks": true,
+			"foldingRanges": true,
+			"formatting": true,
+			"hover": true,
+			"semanticColoring": true,
+			"selectionRanges": true,
+			"signatures": true
+		},
+		"permissionLevel": 2
+	},
+	"lint": {
+		"undeclaredSymbol": [
+			{
+				"if": {
+					"category": "minecraft:scoreboard_objective"
+				},
+				"then": { "declare": "public" }
+			}
+		]
+	}
+}
