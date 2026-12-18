@@ -21,9 +21,14 @@ Simple currency: **portrait coins** (`gold_nugget` / `iron_nugget` / `copper_ing
 | Give coins | `/function coins:give {count:10,portrait:"Yasuu19",type:"gold"}` |
 | Give iron coins | `/function coins:give {count:10,portrait:"FroggEater",type:"iron"}` |
 | Give copper coins | `/function coins:give {count:10,portrait:"DwayneThePhoque",type:"copper"}` |
+| Add a winner (again: +1 win) | `/function coins:winner {portrait:"Name"}` |
+| Set a winner's weight | `/function coins:winner_weight {portrait:"Name",value:3}` |
+| Draw netherite coins | `/function coins:draw {count:5}` |
 | Help | `/function coins:help` |
 
 **Parameters:** `count`, `portrait` (`Yasuu19` | `DwayneThePhoque` | `FroggEater`), `type` (`gold` | `iron` | `copper`).
+
+**Draw weights:** `coins:draw` picks faces from the winner list in proportion to each winner's weight (`coins:weights`, 1 when unset). Registering an existing winner again adds 1, so more wins means more of their coins. Within a cycle a face is not repeated more than its weight, then the pool refills. A weight of 0 leaves a winner out.
 
 Identification: `minecraft:custom_data` → `{ coins: 1b, type: "gold"|"iron"|"copper", portrait: "..." }`.
 
