@@ -1,7 +1,5 @@
-# macro key. Takes up to #want coins from the free stock of this kind and gives them to the admin.
+# macro key. Takes up to #want coins from the vault of this kind (the plan already checked the free stock of the type) and gives them to the admin.
 $execute store result score #pv coins.math run data get storage coins:bank kinds.$(key).vault
-$execute store result score #pd coins.math run data get storage coins:bank kinds.$(key).deposits
-scoreboard players operation #pv coins.math -= #pd coins.math
 scoreboard players operation #t coins.math = #want coins.math
 execute if score #t coins.math > #pv coins.math run scoreboard players operation #t coins.math = #pv coins.math
 execute if score #t coins.math matches ..0 run return 0

@@ -3,6 +3,8 @@
 data modify storage coins:temp cand set value []
 data modify storage coins:temp iter set from storage coins:bank order
 execute store result score #cnt coins.math run data get storage coins:temp pick.count
+function coins:bank/pick_free with storage coins:temp pick
+execute if score #free coins.math < #cnt coins.math run return 0
 function coins:bank/pick_loop
 execute store result score #n coins.math run data get storage coins:temp cand
 execute if score #n coins.math matches 0 run return 0
