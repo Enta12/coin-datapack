@@ -45,7 +45,7 @@ Coins are never created outside `coins:issue`. A coin kind is a portrait plus a 
 | Tell admins a session ended | `/function coins:session_end {portrait:"Winner"}` |
 | Issue a kind (50 gold of value) | `/function coins:issue {portrait:"Winner",type:"gold"}` |
 | Remove a teller | `/kill @e[tag=coins.teller,distance=..3]` |
-| Place a teller | `/function coins:teller/place {role:"account"}` (`deposit`, `withdraw`, `exchange`, `donate`, `gift`, `bonus`, `admin`) |
+| Place a teller | `/function coins:teller/place {role:"deposit"}` (`deposit`, `withdraw`, `exchange`, `donate`, `gift`, `bonus`, `admin`) |
 | Open the version bonus | `/function coins:bonus/open` |
 | Supply check | `/function coins:audit` |
 
