@@ -8,7 +8,7 @@
 						"condition": "minecraft:entity_properties",
 						"entity": "this",
 						"predicate": {
-							"type": "minecraft:copper_golem",
+							"type": "minecraft:interaction",
 							"nbt": "{Tags:[\"coins.teller\"]}"
 						}
 					}

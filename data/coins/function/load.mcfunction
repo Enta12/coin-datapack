@@ -4,6 +4,7 @@ scoreboard objectives add coins.sel dummy
 scoreboard objectives add coins.role dummy
 scoreboard objectives add coins.claimed dummy
 scoreboard objectives add coins.gift dummy
+scoreboard objectives add coins.amt dummy
 scoreboard players set #1000 coins.math 1000
 scoreboard players set #-1 coins.math -1
 execute unless data storage coins:winners list run data modify storage coins:winners list set value []
