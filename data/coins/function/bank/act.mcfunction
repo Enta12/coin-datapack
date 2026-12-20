@@ -1,6 +1,6 @@
 # Runs as the player who used /trigger coins.act. Code = action * 1000 + coin index.
 # 8 admin amount buttons
-# 1 deposit all, 2 withdraw 1, 3 withdraw 10, 5 choose coin to give, 6 choose coin to take (exchange), 7 claim bonus
+# 1 deposit all, 2 withdraw 1, 3 withdraw 10, 4 give 1 to the server, 9 give 10 to the server, 5 choose coin to give, 6 choose coin to take (exchange), 7 claim bonus
 scoreboard players operation #code coins.math = @s coins.act
 scoreboard players set @s coins.act 0
 scoreboard players enable @s coins.act
@@ -19,6 +19,8 @@ execute unless data storage coins:temp ctx.portrait run return run tellraw @s [{
 execute if score #op coins.math matches 1 run function coins:bank/deposit with storage coins:temp ctx
 execute if score #op coins.math matches 2 run function coins:bank/withdraw_1 with storage coins:temp ctx
 execute if score #op coins.math matches 3 run function coins:bank/withdraw_10 with storage coins:temp ctx
+execute if score #op coins.math matches 4 run function coins:bank/donate_1 with storage coins:temp ctx
+execute if score #op coins.math matches 9 run function coins:bank/donate_10 with storage coins:temp ctx
 execute if score #op coins.math matches 5 run function coins:bank/select
 execute if score #op coins.math matches 6 run function coins:bank/take
 function coins:bank/show
