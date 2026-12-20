@@ -2,7 +2,7 @@
 execute if score @s coins.gift matches 2 run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"The welcome gift is not available for you.","color":"red"}]
 execute if score @s coins.gift matches 1 run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"You already received your welcome gift.","color":"red"}]
 data modify storage coins:temp pick set from storage coins:bank config.gift
-execute unless function coins:bank/pick run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"The bank has no stock for your gift right now. Come back later.","color":"red"}]
+execute unless function coins:bank/pick run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"The bank cannot pay your gift right now: it needs ","color":"red"},{"score":{"name":"#cnt","objective":"coins.math"},"color":"gold"},{"text":" coins of one kind in the vault and the best kind has ","color":"red"},{"score":{"name":"#free","objective":"coins.math"},"color":"gold"},{"text":". Ask an admin to add coins to the server.","color":"red"}]
 scoreboard players set @s coins.gift 1
 data modify storage coins:temp ctx.count set from storage coins:bank config.gift.count
 scoreboard players operation #d coins.math = #cnt coins.math

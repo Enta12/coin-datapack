@@ -10,3 +10,4 @@ scoreboard players operation #d coins.math *= #-1 coins.math
 function coins:bank/add_tdep with storage coins:temp wrow
 function coins:bank/withdraw_pay with storage coins:temp wrow
 tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"Withdrew ","color":"white"},{"score":{"name":"#tot","objective":"coins.math"},"color":"gold"},{"text":" coin(s).","color":"white"}]
+execute if score #want coins.math matches 1.. run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"The vault ran short, so part of your balance stays in your account until the bank has more coins.","color":"yellow"}]
