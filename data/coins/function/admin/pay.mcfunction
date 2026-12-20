@@ -7,9 +7,6 @@ function coins:admin/plan_type {type:"diamond"}
 function coins:admin/plan_type {type:"gold"}
 function coins:admin/plan_type {type:"iron"}
 function coins:admin/plan_type {type:"copper"}
-function coins:admin/plan_type {type:"copper_exposed"}
-function coins:admin/plan_type {type:"copper_weathered"}
-function coins:admin/plan_type {type:"copper_oxidized"}
 execute if score #rem coins.math matches 1.. run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"The server stock cannot make this amount exactly. Missing ","color":"red"},{"score":{"name":"#rem","objective":"coins.math"},"color":"gold"},{"text":" copper value.","color":"red"}]
 data modify storage coins:temp piter set from storage coins:temp plan
 function coins:admin/pay_loop

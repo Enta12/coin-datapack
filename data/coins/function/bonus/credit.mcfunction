@@ -1,1 +1,1 @@
-$scoreboard players operation @s coins.a.$(type) += #cnt coins.math
+$scoreboard players operation @s coins.a.$(grp) += #cnt coins.math

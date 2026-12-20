@@ -1,4 +1,5 @@
 # coins:temp wrow.type = coin type. Takes #n coins of that type from the player's account and gives them, from whichever portraits the vault holds.
+data modify storage coins:temp wrow.grp set from storage coins:temp wrow.type
 function coins:bank/withdraw_cap with storage coins:temp wrow
 execute if score #want coins.math matches ..0 run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"You have none of these coins in your account.","color":"red"}]
 scoreboard players set #tot coins.math 0

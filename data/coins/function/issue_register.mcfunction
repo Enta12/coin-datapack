@@ -1,4 +1,5 @@
 $data modify storage coins:bank kinds.$(key) set value {portrait:"$(portrait)",type:"$(type)",value:$(value),supply:$(supply),vault:$(vault),deposits:0}
+$function coins:bank/grp_set {key:"$(key)"}
 $data modify storage coins:bank order append value "$(key)"
 $data modify storage coins:bank log append value {event:"issue",key:"$(key)",supply:$(supply),vault:$(vault),admin:$(admin)}
 $data modify storage coins:temp give set value {count:$(admin),portrait:"$(portrait)",type:"$(type)"}
