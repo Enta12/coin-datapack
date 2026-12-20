@@ -4,7 +4,7 @@
 scoreboard players operation #code coins.math = @s coins.act
 scoreboard players set @s coins.act 0
 scoreboard players enable @s coins.act
-execute at @s unless entity @e[type=minecraft:copper_golem,tag=coins.teller,distance=..8] run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"Stand next to a teller.","color":"red"}]
+execute at @s unless entity @e[tag=coins.teller,distance=..8] run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"Stand next to a teller.","color":"red"}]
 scoreboard players set #poll coins.math 300
 scoreboard players operation #op coins.math = #code coins.math
 scoreboard players operation #op coins.math /= #1000 coins.math
