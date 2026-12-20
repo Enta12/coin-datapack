@@ -11,9 +11,11 @@ data modify storage coins:temp ctx set from storage coins:temp take
 execute if score #idx coins.math = #gi coins.math run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"Choose a different coin.","color":"red"}]
 execute store result score #vg coins.math run data get storage coins:temp exg.value
 execute store result score #vt coins.math run data get storage coins:temp ctx.value
-execute store result score #free coins.math run data get storage coins:temp ctx.vault
-execute store result score #dep coins.math run data get storage coins:temp ctx.deposits
-scoreboard players operation #free coins.math -= #dep coins.math
+data modify storage coins:temp tf set value {}
+data modify storage coins:temp tf.type set from storage coins:temp ctx.grp
+function coins:bank/type_free with storage coins:temp tf
+execute store result score #kv coins.math run data get storage coins:temp ctx.vault
+execute if score #free coins.math > #kv coins.math run scoreboard players operation #free coins.math = #kv coins.math
 function coins:bank/count_give with storage coins:temp exg
 scoreboard players set #give coins.math 0
 scoreboard players set #take coins.math 0

@@ -4,10 +4,7 @@ execute if score #val coins.math matches ..0 run return 0
 scoreboard players operation #take coins.math = #rem coins.math
 scoreboard players operation #take coins.math /= #val coins.math
 execute if score #take coins.math matches ..0 run return 0
-scoreboard players set #free coins.math 0
-data modify storage coins:temp iter set from storage coins:bank order
-$data modify storage coins:temp frow set value {type:"$(type)"}
-function coins:admin/free_loop
+$function coins:bank/type_free {type:"$(type)"}
 execute if score #take coins.math > #free coins.math run scoreboard players operation #take coins.math = #free coins.math
 execute if score #take coins.math matches ..0 run return 0
 scoreboard players operation #paid coins.math = #take coins.math
