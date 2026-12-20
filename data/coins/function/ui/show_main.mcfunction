@@ -1,0 +1,1 @@
+$dialog show @s {type:"minecraft:multi_action",title:{text:"Pepintrie bank",color:"gold"},columns:1,actions:[{label:{text:"Put all my coins in my account"},width:240,tooltip:{text:"Every bank coin in your inventory goes to your account."},action:{type:"minecraft:run_command",command:"trigger coins.act set 12000"}}$(s)],exit_action:{label:{text:"Close"},width:100}}
