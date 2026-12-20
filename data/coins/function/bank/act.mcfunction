@@ -1,4 +1,5 @@
 # Runs as the player who used /trigger coins.act. Code = action * 1000 + coin index.
+# 8 admin amount buttons
 # 1 deposit all, 2 withdraw 1, 3 withdraw 10, 5 choose coin to give, 6 choose coin to take (exchange), 7 claim bonus
 scoreboard players operation #code coins.math = @s coins.act
 scoreboard players set @s coins.act 0
@@ -10,6 +11,7 @@ scoreboard players operation #op coins.math /= #1000 coins.math
 scoreboard players operation #idx coins.math = #code coins.math
 scoreboard players operation #idx coins.math %= #1000 coins.math
 execute if score #op coins.math matches 7 run return run function coins:bonus/claim
+execute if score #op coins.math matches 8 run return run function coins:admin/act
 data modify storage coins:temp ctx set value {}
 execute store result storage coins:temp act.idx int 1 run scoreboard players get #idx coins.math
 function coins:bank/resolve with storage coins:temp act

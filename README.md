@@ -44,13 +44,14 @@ Coins are never created outside `coins:issue`. A coin kind is a portrait plus a 
 |--------|---------|
 | Tell admins a session ended | `/function coins:session_end {portrait:"Winner"}` |
 | Issue a kind (50 gold of value) | `/function coins:issue {portrait:"Winner",type:"gold"}` |
-| Place a teller | `/function coins:teller/place {role:"account"}` (`account`, `exchange`, `gift`) |
+| Place a teller | `/function coins:teller/place {role:"account"}` (`account`, `exchange`, `gift`, `admin`) |
 | Open the version bonus | `/function coins:bonus/open` |
 | Supply check | `/function coins:audit` |
 
 - **Issue:** the supply is `config.mint.total / value of the type`. `config.mint.server` of that value goes to the vault, the rest goes to the admin running the command. A kind can only be issued once.
 - **Vault and accounts:** `coins:bank` storage holds `kinds` (supply, vault, deposits), `config` and `log`. Each player balance is a scoreboard objective `coins.b.<portrait>_<type>`. Accounts are claims on the vault, so free stock is `vault - deposits`.
 - **Tellers:** non-moving copper golems tagged `coins.teller`. `account`: deposit, withdraw, version bonus. `exchange`: swap coins at equal value with the vault stock. `gift`: welcome gift. Menus use `/trigger coins.act`; the poll only runs while a menu is open.
+- **Admin teller:** admins (tag `coins.admin`) build an amount with buttons (+1, +10, +100, +1000, reset) and click WITHDRAW. It pays exactly that copper value from the free stock, biggest coins first, or nothing if the stock cannot make it. Logged in `coins:bank log`.
 - **Welcome gift:** `config.gift` coins from the vault, once per player. Scoreboard `coins.gift`: 1 = received, 2 = blocked. It can be set by name for offline players.
 - **Bonus:** each `coins:bonus/open` lets every player claim once. The highest tier in `config.tiers` (ascending by `min`, in copper value) pays coins of a random kind of its type into the account, from free vault stock.
 - **Admins:** tag `coins.admin` receives the session message.

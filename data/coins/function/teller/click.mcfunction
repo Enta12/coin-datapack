@@ -3,6 +3,7 @@ execute at @s as @e[type=minecraft:copper_golem,tag=coins.teller,sort=nearest,li
 execute if entity @e[type=minecraft:copper_golem,tag=coins.cur,tag=coins.role_account] run scoreboard players set @s coins.role 1
 execute if entity @e[type=minecraft:copper_golem,tag=coins.cur,tag=coins.role_exchange] run scoreboard players set @s coins.role 2
 execute if entity @e[type=minecraft:copper_golem,tag=coins.cur,tag=coins.role_gift] run scoreboard players set @s coins.role 3
+execute if entity @e[type=minecraft:copper_golem,tag=coins.cur,tag=coins.role_admin] run scoreboard players set @s coins.role 4
 tag @e[type=minecraft:copper_golem,tag=coins.cur] remove coins.cur
 scoreboard players enable @s coins.act
 scoreboard players set #poll coins.math 300
