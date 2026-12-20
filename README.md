@@ -47,6 +47,7 @@ Coins are never created outside `coins:issue`. A coin kind is a portrait plus a 
 | Remove a teller | `/kill @e[tag=coins.teller,distance=..3]` |
 | Place a teller | `/function coins:teller/place` |
 | Open the version bonus | `/function coins:bonus/open` |
+| Register old coins | `/function coins:adopt {portrait:"Winner",type:"gold",supply:50}` (supply = how many exist in the world; run again to add more) |
 | Supply check | `/function coins:audit` |
 
 - **Issue:** the supply is `config.mint.total / value of the type`. `config.mint.server` of that value goes to the vault, the rest goes to the admin running the command. A kind can only be issued once.
