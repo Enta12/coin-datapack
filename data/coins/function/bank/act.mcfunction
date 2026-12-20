@@ -12,7 +12,9 @@ scoreboard players operation #op coins.math /= #1000 coins.math
 scoreboard players operation #idx coins.math = #code coins.math
 scoreboard players operation #idx coins.math %= #1000 coins.math
 execute if score #op coins.math matches 7 run return run function coins:bonus/claim
-execute if score #op coins.math matches 10 run return run function coins:bank/donate_all
+execute if score #op coins.math matches 11 run return run function coins:ui/back
+execute if score #op coins.math matches 10 run function coins:bank/donate_all
+execute if score #op coins.math matches 10 run return run function coins:bank/show
 execute if score #op coins.math matches 8 run return run function coins:admin/act
 data modify storage coins:temp ctx set value {}
 execute store result storage coins:temp act.idx int 1 run scoreboard players get #idx coins.math

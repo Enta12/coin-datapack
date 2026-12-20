@@ -1,0 +1,1 @@
+$dialog show @s {type:"minecraft:multi_action",title:{text:"Exchange: coin you give",color:"gold"},columns:1,actions:[{label:{text:"Step 1: choose the coin you give"},width:240}$(s)],exit_action:{label:{text:"Close"},width:100}}

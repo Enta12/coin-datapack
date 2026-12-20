@@ -1,7 +1,6 @@
-# /function coins:teller/place {role:"account"}  -- roles: account (deposit, withdraw, bonus), exchange, gift, admin (admins withdraw from the server stock)
-# Run it where the teller should stand (the panel runs it at a player). Remove a teller with: kill @e[tag=coins.teller,distance=..3]
-$data modify storage coins:temp placerole set value "$(role)"
-execute if data storage coins:temp {placerole:"admin"} run return run function coins:teller/place_admin
-$summon minecraft:copper_golem ~ ~ ~ {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["coins.teller","coins.role_$(role)"],CustomName:{text:"Teller ($(role))",color:"gold"},CustomNameVisible:1b}
-$summon minecraft:interaction ~ ~ ~ {Tags:["coins.teller","coins.role_$(role)"],width:1.0f,height:1.6f,response:true}
+# /function coins:teller/place {role:"deposit"}
+# Roles: deposit, withdraw, exchange, donate (give to the server), gift, bonus, admin.
+# Run it where the teller should stand. Remove one with: /kill @e[tag=coins.teller,distance=..3]
+# Copper golems have 4 oxidation stages, so 7 tellers also hold a different item.
+$function coins:teller/spawn_$(role)
 schedule function coins:teller/idle 20t replace

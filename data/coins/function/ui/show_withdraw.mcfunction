@@ -1,0 +1,1 @@
+$dialog show @s {type:"minecraft:multi_action",title:{text:"Withdraw",color:"gold"},columns:2,actions:[{label:{text:"Coin (in your account)"},width:150},{label:{text:"More"},width:60}$(s)],exit_action:{label:{text:"Close"},width:100}}

@@ -1,0 +1,1 @@
+$dialog show @s {type:"minecraft:multi_action",title:{text:"Deposit",color:"gold"},columns:1,actions:[{label:{text:"All coins of the kind go to your account"},width:240}$(s)],exit_action:{label:{text:"Close"},width:100}}
