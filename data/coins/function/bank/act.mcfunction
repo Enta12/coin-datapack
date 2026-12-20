@@ -11,6 +11,10 @@ scoreboard players operation #op coins.math = #code coins.math
 scoreboard players operation #op coins.math /= #1000 coins.math
 scoreboard players operation #idx coins.math = #code coins.math
 scoreboard players operation #idx coins.math %= #1000 coins.math
+# Giving coins to the server is an admin feature.
+execute unless entity @s[tag=coins.admin] if score #op coins.math matches 4 run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"Only admins can use this.","color":"red"}]
+execute unless entity @s[tag=coins.admin] if score #op coins.math matches 9..10 run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"Only admins can use this.","color":"red"}]
+execute unless entity @s[tag=coins.admin] if score #op coins.math matches 11 if score #idx coins.math matches 4 run return run tellraw @s [{"text":"[Bank] ","color":"gold","bold":true},{"text":"Only admins can use this.","color":"red"}]
 execute if score #op coins.math matches 8 run return run function coins:admin/act
 execute if score #op coins.math matches 11 run return run function coins:ui/go
 execute if score #op coins.math matches 7 run function coins:bonus/claim
