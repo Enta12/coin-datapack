@@ -1,2 +1,2 @@
-$data modify storage coins:temp ui.p set value ',{label:{text:"$(label): $(bal)  take 1"},width:200,action:{type:"minecraft:run_command",command:"trigger coins.act set $(w1)"}},{label:{text:"take 10"},width:70,action:{type:"minecraft:run_command",command:"trigger coins.act set $(w10)"}}'
+$data modify storage coins:temp ui.p set value ',{label:{text:"$(label) ($(v) each): take 1"},width:170,action:{type:"minecraft:run_command",command:"trigger coins.act set $(w1)"}},{label:{text:"take 10"},width:70,action:{type:"minecraft:run_command",command:"trigger coins.act set $(w10)"}},{label:{text:"all"},width:50,action:{type:"minecraft:run_command",command:"trigger coins.act set $(wall)"}}'
 function coins:ui/append
