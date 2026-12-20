@@ -45,24 +45,14 @@ Coins are never created outside `coins:issue`. A coin kind is a portrait plus a 
 | Tell admins a session ended | `/function coins:session_end {portrait:"Winner"}` |
 | Issue a kind (50 gold of value) | `/function coins:issue {portrait:"Winner",type:"gold"}` |
 | Remove a teller | `/kill @e[tag=coins.teller,distance=..3]` |
-| Place a teller | `/function coins:teller/place {role:"deposit"}` (`deposit`, `withdraw`, `exchange`, `donate`, `gift`, `bonus`, `admin`) |
+| Place a teller | `/function coins:teller/place` |
 | Open the version bonus | `/function coins:bonus/open` |
 | Supply check | `/function coins:audit` |
 
 - **Issue:** the supply is `config.mint.total / value of the type`. `config.mint.server` of that value goes to the vault, the rest goes to the admin running the command. A kind can only be issued once.
 - **Vault and accounts:** `coins:bank` storage holds `kinds` (supply, vault, deposits), `config` and `log`. Each player balance is a scoreboard objective `coins.b.<portrait>_<type>`. Accounts are claims on the vault, so free stock is `vault - deposits`.
-- **Tellers:** 7 non-moving copper golems, each with its own job. Right-click opens a window (or acts directly). Every teller has an invisible click zone and no name above it. A golem has 4 oxidation stages, so tellers also hold an item:
-
-| Teller | Oxidation | Holds | Does |
-|--------|-----------|-------|------|
-| `deposit` | unaffected | chest | deposit coins into your account |
-| `withdraw` | exposed | ender chest | withdraw coins from your account |
-| `exchange` | weathered | emerald | swap coins at equal value with the vault stock |
-| `donate` | oxidized | cake | give coins to the server, or all your coins |
-| `gift` | unaffected | poppy | welcome gift, once |
-| `bonus` | exposed | golden apple | claim the version bonus |
-| `admin` | weathered | nether star | admins withdraw an exact amount from the server stock |
-- **Admin teller:** admins (tag `coins.admin`) right-click and a window opens: build an amount with buttons (+1, +10, +100, +1000, reset) and click WITHDRAW. It pays exactly that copper value from the free stock, biggest coins first, or nothing if the stock cannot make it. Logged in `coins:bank log`.
+- **Teller:** one non-moving copper golem (random oxidation stage, waxed, nothing in its hands, no name) with an invisible click zone. Right-click opens one window with everything: put all my inventory coins in my account, withdraw by coin type, exchange, give coins to the server (or all of them), the welcome gift and the version bonus (each only while the player can still get it), and for admins the admin section. Buttons use `/trigger coins.act`. Old role tellers: remove them with `/kill @e[tag=coins.teller,distance=..3]` and place new ones.
+- **Admin section:** admins (tag `coins.admin`) get an extra button in the teller window: build an amount with buttons (+1, +10, +100, +1000, reset) and click WITHDRAW. It pays exactly that copper value from the free stock, biggest coins first, or nothing if the stock cannot make it. Logged in `coins:bank log`.
 - **Welcome gift:** `config.gift` coins from the vault, once per player. Scoreboard `coins.gift`: 1 = received, 2 = blocked. It can be set by name for offline players.
 - **Bonus:** each `coins:bonus/open` lets every player claim once. The highest tier in `config.tiers` (ascending by `min`, in copper value) pays coins of a random kind of its type into the account, from free vault stock.
 - **Admins:** tag `coins.admin` receives the session message.

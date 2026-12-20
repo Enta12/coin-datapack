@@ -1,7 +1,7 @@
 scoreboard objectives add coins.math dummy
 scoreboard objectives add coins.act trigger
 scoreboard objectives add coins.sel dummy
-scoreboard objectives add coins.role dummy
+scoreboard objectives add coins.screen dummy
 scoreboard objectives add coins.claimed dummy
 scoreboard objectives add coins.gift dummy
 scoreboard objectives add coins.amt dummy
