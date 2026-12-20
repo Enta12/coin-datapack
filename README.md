@@ -51,7 +51,7 @@ Coins are never created outside `coins:issue`. A coin kind is a portrait plus a 
 - **Issue:** the supply is `config.mint.total / value of the type`. `config.mint.server` of that value goes to the vault, the rest goes to the admin running the command. A kind can only be issued once.
 - **Vault and accounts:** `coins:bank` storage holds `kinds` (supply, vault, deposits), `config` and `log`. Each player balance is a scoreboard objective `coins.b.<portrait>_<type>`. Accounts are claims on the vault, so free stock is `vault - deposits`.
 - **Tellers:** non-moving copper golems tagged `coins.teller`. `account`: deposit, withdraw, version bonus. `exchange`: swap coins at equal value with the vault stock. `gift`: welcome gift. Menus use `/trigger coins.act`; the poll only runs while a menu is open.
-- **Welcome gift:** `config.gift` coins from the vault, once per player. Tags: `coins.gift_done` (received), `coins.gift_block` (not allowed).
+- **Welcome gift:** `config.gift` coins from the vault, once per player. Scoreboard `coins.gift`: 1 = received, 2 = blocked. It can be set by name for offline players.
 - **Bonus:** each `coins:bonus/open` lets every player claim once. The highest tier in `config.tiers` (ascending by `min`, in copper value) pays coins of a random kind of its type into the account, from free vault stock.
 - **Admins:** tag `coins.admin` receives the session message.
 - **Settings:** edit `coins:bank config` (the Copper Panel does this).
