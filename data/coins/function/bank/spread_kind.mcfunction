@@ -1,6 +1,8 @@
-# macro key. Takes up to #share coins (and no more than #want or the stock) from the vault of this kind and gives them to the player.
+# macro key. Takes this kind's weighted share (or, in sweep mode, as much as is wanted) from the vault and gives it to the player.
 $execute store result score #pv coins.math run data get storage coins:bank kinds.$(key).vault
-scoreboard players operation #t coins.math = #share coins.math
+execute if score #pv coins.math matches ..0 run return 0
+scoreboard players operation #t coins.math = #want coins.math
+execute if score #mode coins.math matches 0 run function coins:bank/spread_share
 execute if score #t coins.math > #want coins.math run scoreboard players operation #t coins.math = #want coins.math
 execute if score #t coins.math > #pv coins.math run scoreboard players operation #t coins.math = #pv coins.math
 execute if score #t coins.math matches ..0 run return 0
