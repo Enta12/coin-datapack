@@ -1,6 +1,6 @@
 {
 	"env": {
-		"gameVersion": "26.1",
+		"gameVersion": "26.4",
 		"dependencies": ["@vanilla-mcdoc"],
 		"feature": {
 			"codeActions": true,
