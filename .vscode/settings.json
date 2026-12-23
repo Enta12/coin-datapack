@@ -10,5 +10,5 @@
 		"editor.defaultFormatter": "SPGoding.datapack-language-server",
 		"editor.formatOnSave": true
 	},
-	"spyglassmc.env.gameVersion": "1.21.8"
+	"spyglassmc.env.gameVersion": "26.4"
 }

@@ -2,7 +2,7 @@
 
 Simple currency: **portrait coins** (`gold_nugget` / `iron_nugget` / `copper_ingot` + `custom_data`), multiple portraits supported.
 
-**Version:** Java Edition **1.21+** (`pack_format` **101**)
+**Version:** Java Edition **26.4** (`max_format` **129.0**; `min_format` stays 88 so older worlds still load)
 
 ---
 
