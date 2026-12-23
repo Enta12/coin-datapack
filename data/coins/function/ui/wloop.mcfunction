@@ -7,9 +7,6 @@ scoreboard players add #c coins.math 2000
 execute store result storage coins:temp wrow.w1 int 1 run scoreboard players get #c coins.math
 scoreboard players add #c coins.math 1000
 execute store result storage coins:temp wrow.w10 int 1 run scoreboard players get #c coins.math
-scoreboard players operation #c coins.math = #t coins.math
-scoreboard players add #c coins.math 15000
-execute store result storage coins:temp wrow.wall int 1 run scoreboard players get #c coins.math
 function coins:ui/piece_withdraw with storage coins:temp wrow
 scoreboard players add #t coins.math 1
 function coins:ui/wloop

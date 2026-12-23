@@ -25,9 +25,7 @@ execute if score #op coins.math matches 12 run function coins:bank/deposit_all
 execute if score #op coins.math matches 13 run function coins:bank/gift_claim
 execute if score #op coins.math matches 2 run scoreboard players set #n coins.math 1
 execute if score #op coins.math matches 3 run scoreboard players set #n coins.math 10
-execute if score #op coins.math matches 15 run scoreboard players set #n coins.math 1000000
 execute if score #op coins.math matches 2..3 run function coins:bank/withdraw_idx
-execute if score #op coins.math matches 15 run function coins:bank/withdraw_idx
 execute if score #op coins.math matches 4 run scoreboard players set #n coins.math 1
 execute if score #op coins.math matches 9 run scoreboard players set #n coins.math 10
 execute if score #op coins.math matches 4 run function coins:bank/kind_op
